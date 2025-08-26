@@ -1,0 +1,98 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Deserve - By R Jay</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: url('https://www.dropbox.com/scl/fi/wt52lnu8tnz411wrw1lrb/IMG_4467.JPG?rlkey=cc7xg86ub2fzo6uqzar7ttbs7&st=5tlahevh&raw=1') no-repeat center center/cover;
+      height: 100vh;
+      color: #fff;
+      padding: 20px;
+      background-attachment: fixed;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 15px;
+      display: inline-block;
+      margin-top: 10%;
+    }
+    .title {
+      font-size: 36px;
+      font-weight: bold;
+    }
+    .subtitle {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .price {
+      font-size: 24px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #ff6600;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #e65c00;
+    }
+    .timer {
+      font-size: 22px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ffcccb;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="title">You Deserve</div>
+    <div class="subtitle">By R Jay</div>
+
+    <audio controls>
+      <source src="https://www.dropbox.com/scl/fi/7lrcv3l6vdiipjehjb7v8/Video-1.mp3?rlkey=a087ogo54ov1agpm3qn897oiz&st=s5ic3mu5&raw=1" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+    <div class="price">$25</div>
+    <a href="https://flutterwave.com/pay/rjaysmusic" target="_blank" class="btn">Join the Launch</a>
+
+    <div class="timer" id="countdown"></div>
+  </div>
+
+  <script>
+    // Countdown Timer
+    const countdown = document.getElementById('countdown');
+    const launchDate = new Date("Aug 30, 2025 23:59:59").getTime();
+
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        countdown.innerHTML = "Launched!";
+      } else {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        countdown.innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
